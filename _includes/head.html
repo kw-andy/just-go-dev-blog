@@ -6,6 +6,24 @@
   <link rel="icon" href="{{ "/favicon.ico" | relative_url }}" sizes="any">
   <link rel="icon" href="{{ "/favicon.svg" | relative_url }}" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{{ "/apple-touch-icon.png" | relative_url }}">
+  <script>
+    // Thème clair / sombre (comme thread) : choix mémorisé, sinon réglage du système.
+    // Dans le <head> pour appliquer le thème avant l'affichage (pas de flash clair).
+    (function () {
+      var key = 'blog-theme', root = document.documentElement;
+      var saved = localStorage.getItem(key);
+      if (saved) root.setAttribute('data-theme', saved);
+      document.addEventListener('DOMContentLoaded', function () {
+        var btn = document.getElementById('theme-toggle');
+        btn && btn.addEventListener('click', function () {
+          var cur = root.getAttribute('data-theme');
+          var next = cur === 'dark' ? 'light' : (cur === 'light' ? 'dark' : (matchMedia('(prefers-color-scheme: dark)').matches ? 'light' : 'dark'));
+          root.setAttribute('data-theme', next);
+          localStorage.setItem(key, next);
+        });
+      });
+    })();
+  </script>
   <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}">
   {%- feed_meta -%}
   {%- if jekyll.environment == "production" and site.google_analytics -%}

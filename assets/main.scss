@@ -1,0 +1,91 @@
+---
+# Feuille principale : thème minima + mode sombre (bouton ◐, comme sur thread).
+---
+
+@import "minima";
+
+// Bouton clair / sombre dans l'en-tête.
+#theme-toggle {
+  float: right;
+  margin: 11px 0 0 16px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: none;
+  border: 1px solid $grey-color-light;
+  border-radius: 8px;
+  color: $grey-color;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover { color: $text-color; border-color: $brand-color; }
+
+  @include media-query($on-palm) {
+    // Laisse la place au menu hamburger, positionné en absolu à droite.
+    margin-right: 46px;
+  }
+}
+
+// Palette sombre.
+$d-bg:         #16171d;
+$d-surface:    #1f2028;
+$d-text:       #e4e4e8;
+$d-grey:       #9a9aa5;
+$d-grey-light: #30313b;
+$d-grey-dark:  #c9c9d2;
+$d-brand:      #8a93ff;  // le bleu du logo (#323bff), éclairci pour le fond sombre
+
+@mixin dark-theme {
+  color-scheme: dark;
+
+  body { color: $d-text; background-color: $d-bg; }
+
+  a { color: $d-brand; }
+  a:visited { color: #a9aeff; }
+  a:hover { color: $d-text; }
+
+  .site-header { border-top-color: $d-grey-dark; border-bottom-color: $d-grey-light; }
+  .site-title, .site-title:visited { color: $d-grey-dark; }
+  .site-nav .page-link { color: $d-text; }
+  .site-nav .menu-icon > svg path { fill: $d-grey-dark; }
+  @include media-query($on-palm) {
+    .site-nav { background-color: $d-bg; border-color: $d-grey-light; }
+  }
+
+  #theme-toggle { border-color: $d-grey-light; color: $d-grey; }
+  #theme-toggle:hover { color: $d-text; border-color: $d-brand; }
+
+  .site-footer { border-top-color: $d-grey-light; }
+  .footer-col-wrapper, .post-meta { color: $d-grey; }
+  .svg-icon { fill: $d-grey; }
+
+  blockquote { color: $d-grey; border-left-color: $d-grey-light; }
+
+  pre, code { background-color: $d-surface; border-color: $d-grey-light; }
+  .highlight, .highlighter-rouge .highlight { background: $d-surface; }
+  .highlight {
+    .c, .c1, .cm, .cp, .cs, .gh, .bp { color: #8b8b96; }
+    .k, .kc, .kd, .kp, .kr, .o, .ow, .gs { color: #e4e4e8; }
+    .kt, .nc { color: #8fb4ff; }
+    .gp, .nn { color: #b0b0ba; }
+    .nt { color: #8fb4ff; }
+    .na, .no, .nv, .vc, .vg, .vi { color: #5fd3d3; }
+    .gd, .gd .x { color: #ffd6d6; background-color: #4a1f24; }
+    .gi, .gi .x { color: #d6ffd6; background-color: #1f4a28; }
+    .err { color: #ffb3b3; background-color: #4a1f24; }
+  }
+
+  table { color: $d-text; border-color: $d-grey-light; }
+  table tr:nth-child(even) { background-color: $d-surface; }
+  table th { background-color: $d-surface; border-color: $d-grey-light; }
+  table td { border-color: $d-grey-light; }
+
+  hr { border-color: $d-grey-light; }
+}
+
+:root[data-theme="dark"] { @include dark-theme; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { @include dark-theme; }
+}
