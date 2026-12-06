@@ -24,7 +24,8 @@
       });
     })();
   </script>
-  <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}">
+  {%- comment -%} ?v= change à chaque build : les navigateurs rechargent le CSS au lieu de garder l'ancien en cache. {%- endcomment %}
+  <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}?v={{ site.time | date: "%s" }}">
   {%- feed_meta -%}
   {%- if jekyll.environment == "production" and site.google_analytics -%}
     {%- include google-analytics.html -%}
